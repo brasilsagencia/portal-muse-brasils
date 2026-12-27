@@ -173,6 +173,31 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdro
 .bonus-list .ck{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(55,224,139,.2);color:#37e08b;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;margin-top:1px}
 @media(max-width:640px){.bonus-card{padding:38px 24px}.bonus-list{grid-template-columns:1fr}.bonus-seal{top:20px;right:-48px}}
 
+/* Para quem é — e para quem não é */
+.para-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1020px;margin-inline:auto;align-items:stretch}
+.para-card{border-radius:24px;padding:36px 34px;position:relative;overflow:hidden}
+.para-card.sim{background:radial-gradient(560px 320px at 95% -15%,rgba(0,130,251,.5),transparent 60%),linear-gradient(150deg,var(--navy),var(--blue-dark) 65%,#004aab);color:#fff;box-shadow:0 28px 60px rgba(0,58,140,.3)}
+.para-card.nao{background:#fff;border:1.5px solid var(--line);box-shadow:0 10px 30px rgba(0,58,140,.07)}
+.para-card .para-tag{display:inline-flex;font-family:'Montserrat';font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:16px}
+.para-card.sim .para-tag{background:rgba(55,224,139,.18);color:#37e08b;border:1px solid rgba(55,224,139,.45)}
+.para-card.nao .para-tag{background:#fff3ea;color:var(--orange);border:1px solid #ffd9bd}
+.para-card h3{font-size:1.45rem;margin-bottom:8px}
+.para-card.sim h3{color:#fff}.para-card.nao h3{color:var(--navy)}
+.para-card .para-sub{font-size:.96rem;margin-bottom:22px}
+.para-card.sim .para-sub{color:#c9e2ff}.para-card.nao .para-sub{color:var(--muted)}
+.para-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.para-list li{display:flex;gap:12px;align-items:flex-start;font-size:.98rem}
+.para-card.sim .para-list li{color:#e2f0ff}
+.para-card.nao .para-list li{color:var(--ink)}
+.para-list b{font-family:'Montserrat'}
+.para-list .mk{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800;margin-top:1px}
+.para-card.sim .mk{background:rgba(55,224,139,.2);color:#37e08b}
+.para-card.nao .mk{background:#fff3ea;color:var(--orange)}
+.para-cta{text-align:center;margin-top:36px}
+.para-cta p{color:var(--muted);margin-bottom:18px}
+@media(max-width:860px){.para-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.para-card{padding:30px 24px}}
+
 /* Sobre */
 .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
 .about-card{background:linear-gradient(150deg,var(--navy),var(--blue-dark));border-radius:24px;padding:42px 38px;color:#fff;box-shadow:var(--shadow)}
@@ -233,6 +258,7 @@ footer{background:var(--navy);color:#a9bedd;padding:52px 0 40px}
     <nav class="nav-links">
       <a href="#inicio">Início</a>
       <a href="#o-que-e">O que é</a>
+      <a href="#para-quem-e">Para quem é</a>
       <a href="#conexoes">Conexões</a>
       <a href="#ebook">E-book</a>
       <a href="#mentoria">Consultoria/Mentoria</a>
@@ -243,7 +269,7 @@ footer{background:var(--navy);color:#a9bedd;padding:52px 0 40px}
     <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#inicio">Início</a><a href="#o-que-e">O que é</a><a href="#conexoes">Conexões</a>
+    <a href="#inicio">Início</a><a href="#o-que-e">O que é</a><a href="#para-quem-e">Para quem é</a><a href="#conexoes">Conexões</a>
     <a href="#ebook">E-book</a><a href="#mentoria">Consultoria/Mentoria</a><a href="#bonus">Bônus</a><a href="#faq">FAQ</a>
     <a class="btn btn-blue" href="https://wa.me/5521990029982?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Muse%20da%20Meta." target="_blank" rel="noopener">Falar no WhatsApp</a>
   </div>
@@ -293,6 +319,47 @@ footer{background:var(--navy);color:#a9bedd;padding:52px 0 40px}
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></svg></div><h3>Você aprova, ele faz</h3><p>Envios, publicações e gastos passam pela sua aprovação. Senhas ficam em cofre seguro, nunca na conversa.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 14a3.5 3.5 0 0 0 3.5-3.5v-3a3.5 3.5 0 1 0-7 0v3A3.5 3.5 0 0 0 12 14z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div><h3>Nome e voz próprios</h3><p>Dê um nome e uma voz ao seu agente e converse por texto ou áudio, do seu jeito, como uma pessoa da equipe.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><h3>Metas, Feed e Spaces</h3><p>Acompanhe objetivos na aba Metas, receba um jornal personalizado no Feed e crie páginas e ferramentas nos Spaces.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É — E PARA QUEM NÃO É -->
+<section id="para-quem-e">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker">Para quem é</span>
+      <h2>Para quem é — <em>e para quem não é</em></h2>
+      <p>Antes de investir no e-book, na consultoria ou na mentoria, veja se o Muse combina com o seu momento. Sem rodeio:</p>
+    </div>
+    <div class="para-grid">
+      <div class="para-card sim">
+        <span class="para-tag">✓ É para você</span>
+        <h3>É para você se…</h3>
+        <p class="para-sub">Você quer um agente trabalhando pelo seu negócio, não só respondendo perguntas.</p>
+        <ul class="para-list">
+          <li><span class="mk">✓</span><span>Você é <b>empreendedor ou tem uma empresa</b> e não pode pagar um funcionário — quer administrar e gerenciar todo o negócio com uma ferramenta que facilita tudo.</span></li>
+          <li><span class="mk">✓</span><span>Quer o <b>e-book</b> para aprender sozinho, passo a passo, no seu ritmo.</span></li>
+          <li><span class="mk">✓</span><span>Quer <b>consultoria</b> para destravar um problema específico, com ajuda direta.</span></li>
+          <li><span class="mk">✓</span><span>Quer <b>mentoria</b> para ser pegado pela mão, do começo até o resultado.</span></li>
+          <li><span class="mk">✓</span><span>Precisa <b>responder clientes, fazer follow-up, agendar, pesquisar preços</b> e organizar a rotina sem contratar equipe.</span></li>
+          <li><span class="mk">✓</span><span>Quer conectar suas ferramentas — <b>WhatsApp, Instagram, Gmail, CRM e outras IAs</b> — num só assistente.</span></li>
+        </ul>
+      </div>
+      <div class="para-card nao">
+        <span class="para-tag">✕ Não é para você</span>
+        <h3>Não é para você se…</h3>
+        <p class="para-sub">E está tudo bem: melhor saber agora do que gastar à toa.</p>
+        <ul class="para-list">
+          <li><span class="mk">✕</span><span>Você é <b>só curioso</b> e quer apenas conversar e fazer perguntas soltas, sem aplicar no negócio.</span></li>
+          <li><span class="mk">✕</span><span>Não quer <b>conectar nenhuma conta</b> nem dar tarefas reais para o assistente executar.</span></li>
+          <li><span class="mk">✕</span><span>Espera <b>resultado sem acompanhar nem aprovar</b> o que o assistente faz.</span></li>
+          <li><span class="mk">✕</span><span>Quer só um <b>chatbot de respostas</b>, não um agente que executa.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="para-cta">
+      <p>Se você se viu no primeiro card, o próximo passo é simples:</p>
+      <a class="btn btn-blue" href="https://wa.me/5521990029982?text=Ol%C3%A1!%20Quero%20saber%20se%20o%20Muse%20%C3%A9%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Falar no WhatsApp (21) 99002-9982</a>
     </div>
   </div>
 </section>
