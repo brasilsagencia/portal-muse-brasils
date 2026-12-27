@@ -159,6 +159,20 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdro
 .plan li::before{content:"✓";color:var(--green);font-weight:800}
 .plan .btn{width:100%}
 
+
+/* Bônus do aluno */
+.bonus-card{max-width:940px;margin-inline:auto;background:radial-gradient(700px 380px at 92% -20%,rgba(0,130,251,.5),transparent 60%),linear-gradient(150deg,var(--navy),var(--blue-dark) 65%,#004aab);color:#fff;border-radius:26px;padding:48px 44px;position:relative;box-shadow:0 30px 65px rgba(0,58,140,.3);overflow:hidden}
+.bonus-seal{position:absolute;top:26px;right:-42px;transform:rotate(35deg);background:linear-gradient(135deg,var(--orange2),var(--orange));color:#fff;font-family:'Montserrat';font-weight:900;font-size:.82rem;letter-spacing:.16em;padding:9px 52px;box-shadow:0 10px 24px rgba(249,116,21,.45)}
+.bonus-card .kicker{color:#9fd2ff}
+.bonus-card .kicker::before{background:#9fd2ff}
+.bonus-card h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;color:#fff;max-width:640px}
+.bonus-card h2 em{font-style:normal;color:#9fd2ff}
+.bonus-card>p{color:#d4e8ff;margin-top:16px;max-width:760px;font-size:1.02rem}
+.bonus-list{list-style:none;margin:28px 0 32px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.bonus-list li{display:flex;gap:11px;align-items:flex-start;color:#e2f0ff;font-size:.98rem;font-weight:600}
+.bonus-list .ck{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(55,224,139,.2);color:#37e08b;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;margin-top:1px}
+@media(max-width:640px){.bonus-card{padding:38px 24px}.bonus-list{grid-template-columns:1fr}.bonus-seal{top:20px;right:-48px}}
+
 /* Sobre */
 .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
 .about-card{background:linear-gradient(150deg,var(--navy),var(--blue-dark));border-radius:24px;padding:42px 38px;color:#fff;box-shadow:var(--shadow)}
@@ -222,6 +236,7 @@ footer{background:var(--navy);color:#a9bedd;padding:52px 0 40px}
       <a href="#conexoes">Conexões</a>
       <a href="#ebook">E-book</a>
       <a href="#mentoria">Consultoria/Mentoria</a>
+      <a href="#bonus">Bônus</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-blue nav-cta" href="https://wa.me/5521990029982?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Muse%20da%20Meta." target="_blank" rel="noopener">WhatsApp</a>
@@ -229,7 +244,7 @@ footer{background:var(--navy);color:#a9bedd;padding:52px 0 40px}
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#inicio">Início</a><a href="#o-que-e">O que é</a><a href="#conexoes">Conexões</a>
-    <a href="#ebook">E-book</a><a href="#mentoria">Consultoria/Mentoria</a><a href="#faq">FAQ</a>
+    <a href="#ebook">E-book</a><a href="#mentoria">Consultoria/Mentoria</a><a href="#bonus">Bônus</a><a href="#faq">FAQ</a>
     <a class="btn btn-blue" href="https://wa.me/5521990029982?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Muse%20da%20Meta." target="_blank" rel="noopener">Falar no WhatsApp</a>
   </div>
 </header>
@@ -411,6 +426,26 @@ footer{background:var(--navy);color:#a9bedd;padding:52px 0 40px}
         </ul>
         <a class="btn btn-blue" href="https://wa.me/5521990029982?text=Ol%C3%A1!%20Quero%20a%20mentoria%20do%20Muse%20da%20Meta." target="_blank" rel="noopener">Quero a mentoria</a>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BÔNUS DO ALUNO -->
+<section id="bonus">
+  <div class="wrap">
+    <div class="bonus-card">
+      <span class="bonus-seal">BÔNUS</span>
+      <span class="kicker">Só para alunos</span>
+      <h2>Bônus <em>exclusivo</em> do aluno</h2>
+      <p>Quem entra para o e-book, a consultoria ou a mentoria recebe de bônus um <b>prompt completo que deixa todo o ecossistema do Muse configurado de uma vez</b> — o Muse Router da Brasils. Ele organiza as ferramentas, os créditos e o passo a passo de cada pedido: rota escolhida, economia de créditos, entrega, follow-up e próximo passo, adaptado ao nicho do aluno (agência, designer, gráfica, clínica e outros).</p>
+      <ul class="bonus-list">
+        <li><span class="ck">✓</span>Ecossistema configurado em minutos</li>
+        <li><span class="ck">✓</span>Economia de créditos e tokens</li>
+        <li><span class="ck">✓</span>Adaptado ao seu nicho</li>
+        <li><span class="ck">✓</span>Pronto para instalar no seu Muse</li>
+      </ul>
+      <a class="btn btn-orange" href="https://wa.me/5521990029982?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20b%C3%B4nus%20do%20aluno%20do%20Muse%20%28o%20prompt%20completo%20que%20configura%20o%20ecossistema%29." target="_blank" rel="noopener">Quero o bônus — WhatsApp (21) 99002-9982</a>
     </div>
   </div>
 </section>
