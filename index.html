@@ -231,8 +231,30 @@ footer{background:var(--navy);color:#a9bedd;padding:52px 0 40px}
 .foot-links a:hover{color:#fff}
 .foot-links svg{width:20px;height:20px;flex:none}
 .copy{margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:.85rem;text-align:center}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:70;width:60px;height:60px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:70;width:60px;height:60px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.3);animation:wa-shake 5s ease-in-out infinite;transform-origin:50% 50%}
 .wa-float svg{width:30px;height:30px;fill:#fff}
+.wa-float:hover,.wa-float:focus-visible{animation-play-state:paused}
+@keyframes wa-shake{
+  0%,80%,100%{transform:rotate(0)}
+  82%{transform:rotate(-10deg)}
+  84%{transform:rotate(9deg)}
+  86%{transform:rotate(-7deg)}
+  88%{transform:rotate(5deg)}
+  90%{transform:rotate(-3deg)}
+  92%{transform:rotate(0)}
+}
+.to-top{position:fixed;left:18px;bottom:18px;z-index:70;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 14px 34px rgba(0,58,140,.22);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s,background .2s ease,color .2s ease}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--blue);color:#fff}
+.to-top:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.to-top svg{width:24px;height:24px}
+@media(max-width:640px){
+  .to-top{left:14px;bottom:14px;width:48px;height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  .wa-float{animation:none}
+  .to-top{transition:none}
+}
 
 @media(max-width:960px){
   .nav-links,.nav-cta{display:none}.burger{display:block}
@@ -585,6 +607,10 @@ footer{background:var(--navy);color:#a9bedd;padding:52px 0 40px}
   </div>
 </footer>
 
+<button class="to-top" id="toTop" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
+
 <a class="wa-float" href="https://wa.me/5521990029982?text=Ol%C3%A1!%20Vim%20pelo%20Portal%20do%20Muse." target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
 </a>
@@ -601,6 +627,14 @@ document.querySelectorAll('.acc-btn').forEach(function(btn){
   });
 });
 var first=document.querySelector('.acc-item'); if(first)first.classList.add('open');
+var toTop=document.getElementById('toTop');
+function toggleToTop(){toTop.classList.toggle('show',window.scrollY>400)}
+window.addEventListener('scroll',toggleToTop,{passive:true});
+toggleToTop();
+toTop.addEventListener('click',function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+});
 </script>
 </body>
 </html>
