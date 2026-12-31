@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muse.brasilsagenciadigital.com.br/sitemap.xml
